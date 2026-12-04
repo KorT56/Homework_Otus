@@ -114,7 +114,7 @@ class GaragtabsComponent extends CBitrixComponent
         return $dealIds;
     }
 
-    // Для гаража (оставил как было)
+    // Для гаража 
     private function getFilteredElements($iblockId, $propertyCode, $contactId)
     {
         $elements = [];
@@ -134,7 +134,7 @@ class GaragtabsComponent extends CBitrixComponent
         return $elements;
     }
 
-    // Вспомогательная функция получения свойств
+    //  функция получения свойств
     private function getElementProps($iblockId, $elementId)
     {
         $props = [];

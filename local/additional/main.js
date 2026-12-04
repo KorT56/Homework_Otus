@@ -31,7 +31,7 @@ Dreamsite.all = function() {
                     text: 'Подтвердить',
                     className: 'popup-window-button-accept',
                     events: {
-                        // ловим клик
+                        // ловим клик подтвердить
                         click: function() {
                             // отправляем запрос
                             BX.ajax.post('/local/ajax/workday.php', {}, function(response) {
@@ -40,19 +40,19 @@ Dreamsite.all = function() {
                                     var data = JSON.parse(response);
                                     // если успех
                                     if (data.status === 'success') {
-                                        // сообщение успеха, там нужно нажать на  ok
-                                        alert('Рабочий день запущен!');
+                                        // если получилось, сообщение успеха, нажать на ok
+                                        alert('Рабочий день запущен.');
                                         // закрываем окно
                                         popup.close();
-                                        // перезагружаем страницу, не получется без перезагрузки
+                                        // перезагружаем страницу
                                         location.reload();
                                     } else {
                                         // вывод ошибки, потом убрать
                                         alert('Ошибка: ' + data.message);
                                     }
-                                // если ошибка json, потом убрать
+                                // если ошибка json, 
                                 } catch (e) {
-                                    // текст ошибки
+                                    // текст ошибки, можно убрать
                                     alert('Неверный ответ сервера: ' + response);
                                 }
                             });
@@ -82,7 +82,7 @@ Dreamsite.all = function() {
     document.addEventListener('click', function(e) {
         // ищем кнопку
         var btn = e.target.closest('button, a');
-        // если нет кнопки
+        // если нет кнопки, но она есть на всех страницах
         if (!btn) return;
 
         // получаем текст, ищем по тексту кнопки

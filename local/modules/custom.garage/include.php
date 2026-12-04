@@ -1,26 +1,36 @@
 <?php
-if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
+    die();
+}
 
 use Bitrix\Main\EventManager;
 use Bitrix\Main\EventResult;
 
-// добавляем обработчик (с другим уникальным именем функции!)
 EventManager::getInstance()->addEventHandler(
     'crm',
     'onEntityDetailsTabsInitialized',
-    'myOnEntityDetailsTabsInitialized_Garage' // Уникальное имя функции
+    'myOnEntityDetailsTabsInitialized_Garage'
 );
 
 function myOnEntityDetailsTabsInitialized_Garage($event)
 {
     $tabs = $event->getParameter('tabs');
-    $entityID = $event->getParameter('entityID');
+
+    // Подхватываем вкладки, которые уже добавили предыдущие обработчики
+    foreach ($event->getResults() as $result) {
+        if ($result->getType() === EventResult::SUCCESS) {
+            $params = $result->getParameters();
+            if (isset($params['tabs']) && is_array($params['tabs'])) {
+                $tabs = $params['tabs'];
+            }
+        }
+    }
+
+    $entityID     = $event->getParameter('entityID');
     $entityTypeID = $event->getParameter('entityTypeID');
 
-    // Проверяем, что открыта карточка Сделки
+    // Только для карточки Сделки
     if ($entityTypeID == \CCrmOwnerType::Deal) {
-        
-        // Получаем HTML компонента
         ob_start();
         $GLOBALS['APPLICATION']->IncludeComponent(
             'custom:garagtabs',
@@ -30,7 +40,6 @@ function myOnEntityDetailsTabsInitialized_Garage($event)
         );
         $html = ob_get_clean();
 
-        // Добавляем вкладку
         $tabs[] = [
             'id'   => 'garage_tab',
             'name' => 'Гараж',
@@ -38,7 +47,5 @@ function myOnEntityDetailsTabsInitialized_Garage($event)
         ];
     }
 
-    return new EventResult(EventResult::SUCCESS, [
-        'tabs' => $tabs,
-    ]);
+    return new EventResult(EventResult::SUCCESS, ['tabs' => $tabs]);
 }

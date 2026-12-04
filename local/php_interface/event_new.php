@@ -2,12 +2,12 @@
 // защита от прямого доступа к файлу
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
-// добавляем наш JS-скрипт на страницу
+// добавляем наш JS-скрипт на страницу - пока отключен в инит, но позже нужно удалить
 $asset = \Bitrix\Main\Page\Asset::getInstance();
 
 $jsCode = <<<JS
 BX.ready(function() {
-    // ваш перехватчик событий
+    // ваш перехватчик событий, для просмотра в консоли
     let originalBxOnCustomEvent = BX.onCustomEvent;
     BX.onCustomEvent = function (eventObject, eventName, eventParams, secureParams)
     {

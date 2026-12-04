@@ -42,7 +42,7 @@ class CustomDealTabsGridComponent extends CBitrixComponent
 
         $this->arResult['PRODUCTS'] = $products;
 
-        // --- 2. ПОЛУЧАЕМ СДЕЛКИ АВТОЗАКАЗА ---
+        // получаем сделки автозаказа
         $deals = [];
         
         // Ищем сделки, в названии которых есть "Автозаказ:"

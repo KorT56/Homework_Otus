@@ -8,9 +8,9 @@ header('Content-Type: application/json');
 // доступ к юзеру
 global $USER;
 
-// проверка входа
+// проверка входа, можно не делать
 if (!$USER->IsAuthorized()) {
-    // ответ гостю
+    // ответ, чтоб авторизовлася
     echo json_encode(['status' => 'error', 'message' => 'Пользователь не авторизован']);
     // стоп скрипт
     die();
@@ -18,17 +18,17 @@ if (!$USER->IsAuthorized()) {
 
 try {
     // грузим модуль про время
-    if (!\Bitrix\Main\Loader::includeModule('timeman')) {
+    if (!\Bitrix\Main\Loader::includeModule('timeman')) { //запускается модуль учета рабочего времени
         // ошибка модуля
         throw new Exception('Модуль timeman не установлен');
     }
 
-    // id человека, который начинает время
+    // id человека, который начинает время, текущий пользователь
     $userId = $USER->GetID();
     // карточка юзера
     $tmUser = new CTimeManUser($userId);
 
-    // открыть или продолжить 
+    // открыть или продолжить, если нажать на паузу, а не на завершить, то работать не будет 
     if ($tmUser->OpenDay() || $tmUser->ReopenDay(true)) {
         // ответ успех
         echo json_encode(['status' => 'success', 'message' => 'Рабочий день запущен']);

@@ -21,7 +21,7 @@ if (!Loader::includeModule('iblock')) {
     return;
 }
 
-// объявляем класс-обёртку над нашей таблицей model_avto_klient_info чтобы работать через orm а не через сырые sql-запросы
+// объявляем класс-обёртку над нашей таблицей model_avto_klient_info чтобы работать через orm 
 if (!class_exists('AvtoKlientInfoTable')) {
     class AvtoKlientInfoTable extends DataManager
     {

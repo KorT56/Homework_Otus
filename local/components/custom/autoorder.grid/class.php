@@ -7,12 +7,12 @@ class CustomAutoorderGridComponent extends CBitrixComponent
 {
     public function executeComponent()
     {
-        // Принудительно подключаем стили и скрипты для Грида и модальных окон
+        // принудительно подключаем стили и скрипты для Грида и модальных окон
         Extension::load("ui.grid");
         Extension::load("ui.buttons");
         Extension::load("ui.dialogs.messagebox");
 
-        // ТЕСТОВЫЕ ДАННЫЕ (одна строка) для проверки
+        // тест (одна строка) для проверки
         $this->arResult['ROWS'] = [
             [
                 'data' => [
@@ -23,7 +23,7 @@ class CustomAutoorderGridComponent extends CBitrixComponent
                 ]
             ]
         ];
-        
+        // товары
         $this->arResult['COLUMNS'] = [
             ['id' => 'ID', 'name' => 'ID', 'default' => true],
             ['id' => 'DEAL_NAME', 'name' => 'Сделка', 'default' => true],

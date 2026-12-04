@@ -1,75 +1,73 @@
 <?php
-// защита от гостей
+
+// Защита от гостей
 AddEventHandler("main", "OnProlog", "CloseAccessForUnauthorized");
+
 function CloseAccessForUnauthorized()
 {
-    // доступ к переменным
     global $USER, $APPLICATION;
-    // проверка админки
+
+    // Админку не трогаем
     if (defined('ADMIN_SECTION') && ADMIN_SECTION === true) {
         return;
     }
-    // проверка авторизации
+
+    // Авторизованных не трогаем, страницу /auth/ тоже
     if (!$USER->IsAuthorized() && !in_array($APPLICATION->GetCurPage(), array("/auth/"))) {
-        // создаем ссылку
         $uri = new \Bitrix\Main\Web\Uri("/auth/");
-        // добавляем возврат
         $uri->addParams(["back_url" => $APPLICATION->GetCurPage()]);
-        // перенаправляем гостя
         LocalRedirect($uri->getUri());
-        // останавливаем скрипт
         die;
     }
 }
 
-// подключаем обработчик ошибок
+// Подключаем обработчик ошибок
 $exceptionHandlerPath = $_SERVER['DOCUMENT_ROOT'] . '/local/App/Debug/ExceptionHandler.php';
-// проверяем файл
 if (file_exists($exceptionHandlerPath)) {
-    // грузим файл
     require_once $exceptionHandlerPath;
 }
 
-// автозагрузка утилит
+// Автозагрузка утилит
 \Bitrix\Main\Loader::registerAutoLoadClasses(
     null,
     ['Custom\\Uslugi\\ServiceTable' => '/local/modules/custom.uslugi/lib/ServiceTable.php']
 );
 
-// подключение модулей
+// Подключение модулей
 use Bitrix\Main\Loader;
 
-// модуль заказов автозаказ
+// Модуль заказов автозаказ
 if (Loader::includeModule('custom.autoorder')) {
-    // настройки заказов
+    // обработчики вкладки "Автозаказ" регистрируются в include.php модуля
 }
 
-// модуль вкладок в сделках
+// Модуль вкладок в сделках
 if (Loader::includeModule('custom.dealtabs')) {
-    // вкладки в crm
+    // вкладки в CRM
 }
 
-// модуль записи бронирование
+// Модуль записи/бронирование
 if (Loader::includeModule('custom.booking')) {
-    // грузим его скрипты
     \CJSCore::Init(['custom.booking']);
 }
 
-// подключаем перехватчик (ОТКЛЮЧЕНО ДЛЯ ОТЛАДКИ)
-// if (file_exists(__DIR__ . '/event_new.php')) {
-//     require_once __DIR__ . '/event_new.php';
-// }
+// Модуль гаражей (вкладка "Гараж" в карточке сделки)
+if (Loader::includeModule('custom.garage')) {
+    // обработчики вкладки "Гараж" регистрируются в include.php модуля
+}
 
-// грузим  скрипт время
-\Bitrix\Main\EventManager::getInstance()->addEventHandler(
-    'main',
-    'OnProlog',
-    function () {
-        // получаем объект
-        $asset = \Bitrix\Main\Page\Asset::getInstance();
-        // подключаем js
-        $asset->addString('<script src="/local/additional/main.js?v=' . time() . '"></script>');
-        // подключаем css
-        $asset->addString('<link rel="stylesheet" href="/local/additional/main.css?v=' . time() . '">');
-    }
-);
+// Подключаем перехватчик (пока отключен, позже удалить)
+  if (file_exists(__DIR__ . '/event_new.php')) {
+      require_once __DIR__ . '/event_new.php';
+  }
+
+// Подключаем общие JS/CSS
+  \Bitrix\Main\EventManager::getInstance()->addEventHandler(
+      'main',
+      'OnProlog',
+      function () {
+          $asset = \Bitrix\Main\Page\Asset::getInstance();
+          $asset->addString('<script src="/local/additional/main.js?v=' . time() . '"></script>');
+          $asset->addString('<link rel="stylesheet" href="/local/additional/main.css?v=' . time() . '">');
+      }
+  );
