@@ -71,3 +71,9 @@ if (Loader::includeModule('custom.garage')) {
           $asset->addString('<link rel="stylesheet" href="/local/additional/main.css?v=' . time() . '">');
       }
   );
+
+
+  // Подключаем модуль интеграции с сайтом (S3 и выгрузка)
+if (Loader::includeModule('elcus.integration')) {
+    // обработчики событий, rest api и работа с s3 регистрируются в include.php модуля
+}

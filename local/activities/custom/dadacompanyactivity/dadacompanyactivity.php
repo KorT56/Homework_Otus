@@ -304,4 +304,3 @@ class CBPdadacompanyactivity extends CBPActivity
 
     // метод отмены действия
     public function Cancel() {}
-}
